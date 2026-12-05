@@ -1,0 +1,497 @@
+/* ==========================================================================
+   MOTION DESIGN SYSTEM — "Papier & Encre" (Rich, Tactile & Fluid 60fps)
+   ========================================================================== */
+
+/* 1. Page-Load Editorial Intro Curtain */
+.page-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--paper-line) 31px,
+    var(--paper-line) 32px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.8s var(--ease-editorial),
+    opacity 0.55s var(--ease-editorial);
+  will-change: transform, opacity;
+}
+
+.page-preloader.is-done {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.preloader-patch {
+  padding: 18px 36px 20px;
+  animation: patchPop 0.65s var(--ease-editorial) both;
+}
+
+.preloader-patch .torn-brand-text {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+.preloader-swoosh {
+  width: 170px;
+  height: 16px;
+}
+
+.preloader-swoosh path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawStroke 0.65s var(--ease-editorial) 0.2s forwards;
+}
+
+.preloader-sub {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--espresso);
+  opacity: 0;
+  animation: heroRise 0.5s var(--ease-editorial) 0.3s forwards;
+}
+
+@keyframes patchPop {
+  from {
+    opacity: 0;
+    transform: translateY(22px) rotate(-4deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) scale(1);
+  }
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* 2. Reading Progress Bar beneath Fixed Header */
+.scroll-progress-bar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--crimson), var(--honey));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 3. Hero Staggered Entrance & Alive Ambient Details */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes portraitSettle {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.94) rotate(1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes stickerDrop {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.82) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-1.5deg) translateY(-6px);
+  }
+}
+
+@keyframes sparkleDrift {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-9px) rotate(18deg) scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes softPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.4;
+  }
+}
+
+body.is-loading .hero-anim-1,
+body.is-loading .hero-anim-2,
+body.is-loading .hero-anim-3,
+body.is-loading .hero-anim-4,
+body.is-loading .hero-portrait-anim,
+body.is-loading .sticker-anim {
+  opacity: 0;
+}
+
+body.is-ready .hero-anim-1 {
+  animation: heroRise 0.8s var(--ease-editorial) 0.04s both;
+}
+
+body.is-ready .hero-anim-2 {
+  animation: heroRise 0.8s var(--ease-editorial) 0.16s both;
+}
+
+body.is-ready .hero-anim-3 {
+  animation: heroRise 0.8s var(--ease-editorial) 0.28s both;
+}
+
+body.is-ready .hero-anim-4 {
+  animation: heroRise 0.8s var(--ease-editorial) 0.4s both;
+}
+
+body.is-ready .hero-portrait-anim {
+  animation: portraitSettle 0.9s var(--ease-editorial) 0.18s both;
+}
+
+body.is-ready .sticker-anim {
+  animation:
+    stickerDrop 0.7s var(--ease-editorial) 0.52s both,
+    stickerFloat 4.6s ease-in-out 1.3s infinite;
+}
+
+/* Floating Editorial Ink Sparkles around Portrait */
+.portrait-sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.35rem;
+  line-height: 1;
+  user-select: none;
+  z-index: 3;
+  animation: sparkleDrift 4.2s ease-in-out infinite;
+}
+
+.portrait-sparkle.sp-1 {
+  top: -16px;
+  right: -14px;
+  color: var(--crimson);
+  font-size: 1.6rem;
+}
+
+.portrait-sparkle.sp-2 {
+  top: 28%;
+  left: -24px;
+  color: var(--honey);
+  font-size: 1.4rem;
+  animation-delay: -1.4s;
+}
+
+.portrait-sparkle.sp-3 {
+  bottom: 24px;
+  right: -20px;
+  color: var(--maroon);
+  font-size: 1.15rem;
+  animation-delay: -2.6s;
+}
+
+/* 4. Button Gloss Sheen Sweep */
+.btn-maroon,
+.header-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-maroon::after,
+.header-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 205, 67, 0.28) 50%, transparent 80%);
+  transition: left 0.6s var(--ease-editorial);
+  pointer-events: none;
+}
+
+.btn-maroon:hover::after,
+.header-cta:hover::after {
+  left: 135%;
+}
+
+/* 5. Scroll Reveal Choreography */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.75s var(--ease-editorial),
+    transform 0.75s var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+
+/* Editorial Line-Draw Divider */
+.reveal-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.reveal-rule.is-visible {
+  transform: scaleX(1);
+}
+
+/* Hand-Drawn Underline Draw in "How I Work" */
+.how-underline-svg path {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  transition: stroke-dashoffset 0.9s var(--ease-editorial) 0.2s;
+}
+
+.how-i-work-left.is-visible .how-underline-svg path {
+  stroke-dashoffset: 0;
+}
+
+/* Pull-Quote Vertical Bar Draw */
+.about-quote {
+  position: relative;
+}
+
+.about-quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--crimson);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.85s var(--ease-editorial) 0.15s;
+}
+
+.about-quote.is-visible::before {
+  transform: scaleY(1);
+}
+
+/* 6. Directional Project Split-Row Reveals */
+.project-editorial-row .project-info-col {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition:
+    opacity 0.8s var(--ease-editorial),
+    transform 0.8s var(--ease-editorial);
+}
+
+.project-editorial-row .project-showcase-col {
+  opacity: 0;
+  transform: translateX(36px) scale(0.96);
+  transition:
+    opacity 0.85s var(--ease-editorial) 0.12s,
+    transform 0.85s var(--ease-editorial) 0.12s;
+}
+
+.project-editorial-row.reverse .project-info-col {
+  transform: translateX(36px);
+}
+
+.project-editorial-row.reverse .project-showcase-col {
+  transform: translateX(-36px) scale(0.96);
+}
+
+.project-editorial-row.is-visible .project-info-col,
+.project-editorial-row.is-visible .project-showcase-col {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* 7. Staggered Items: Sticky Notes, Tech Tiles & How-I-Work Cards */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s var(--ease-editorial),
+    transform 0.7s var(--ease-editorial);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.stagger-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky-Note Pin-Drop Reveal */
+.sticky-card.stagger-item {
+  transform: translateY(38px) scale(0.92) rotate(0deg);
+}
+
+.sticky-card.periwinkle.is-visible { transform: rotate(-1.3deg); }
+.sticky-card.honey.is-visible { transform: rotate(1.1deg); }
+.sticky-card.flamingo.is-visible { transform: rotate(-0.9deg); }
+.sticky-card.mint.is-visible { transform: rotate(1.3deg); }
+
+/* Tech Stack Logo Tile Micro-Wave Pop */
+.stack-logo-tile {
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+  transition:
+    opacity 0.45s var(--ease-editorial) var(--tile-delay, 0ms),
+    transform 0.45s var(--ease-editorial) var(--tile-delay, 0ms),
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.25s var(--ease-editorial);
+}
+
+.stack-row.is-visible .stack-logo-tile {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.stack-row.is-visible .stack-logo-tile:hover {
+  transition-delay: 0ms;
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* How I Work Cards Slide-In + Yellow Highlighter Paint */
+.how-card.stagger-item {
+  transform: translateX(36px);
+}
+
+.how-card.stagger-item.is-visible {
+  transform: translateX(0);
+}
+
+.how-card .how-card-num::after {
+  transform: rotate(-3deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s var(--ease-editorial) 0.25s;
+}
+
+.how-card.is-visible .how-card-num::after {
+  transform: rotate(-3deg) scaleX(1);
+}
+
+/* 8. Smooth State Transitions (Filter, Case Study Gallery & Language Switch) */
+.projects-editorial-list {
+  transition: opacity 0.26s var(--ease-editorial), transform 0.26s var(--ease-editorial);
+}
+
+.projects-editorial-list.is-switching {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.cs-stage-media img {
+  transition: opacity 0.26s var(--ease-editorial), transform 0.35s var(--ease-editorial);
+}
+
+.cs-stage-media img.is-fading {
+  opacity: 0.12;
+  transform: scale(0.985);
+}
+
+main {
+  transition: opacity 0.22s var(--ease-editorial);
+}
+
+main.is-lang-switching {
+  opacity: 0.35;
+}
+
+/* 9. Respect User Reduced-Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .page-preloader {
+    display: none !important;
+  }
+
+  .hero-anim-1,
+  .hero-anim-2,
+  .hero-anim-3,
+  .hero-anim-4,
+  .hero-portrait-anim,
+  .sticker-anim,
+  .portrait-sparkle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal,
+  .stagger-item,
+  .reveal-rule,
+  .about-quote::before,
+  .project-editorial-row .project-info-col,
+  .project-editorial-row .project-showcase-col,
+  .stack-logo-tile,
+  .how-underline-svg path,
+  .how-card .how-card-num::after {
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
+}

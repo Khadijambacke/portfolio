@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khadijah Mbacké — Full-Stack Developer &amp; UI/UX Designer</title>
+  <meta name="description"
+    content="Portfolio of Khadijah Mbacké, Full-Stack Developer & UI/UX Designer based in Dakar, Senegal. Laravel, React.js, Vue.js, Django, Node.js, Flutter & Figma." />
+
+  <!-- Open Graph & Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Khadijah Mbacké — Full-Stack Developer & UI/UX Designer" />
+  <meta property="og:description"
+    content="Turning real business requirements into thoughtful UI/UX interfaces and solid Full-Stack applications (Laravel, React, Vue, Django, Node.js, Flutter & Figma)." />
+  <meta property="og:image" content="assets/images/khady.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Structured Data (JSON-LD Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khadijah Mbacké",
+    "jobTitle": "Full-Stack Developer & UI/UX Designer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dakar",
+      "addressCountry": "SN"
+    },
+    "telephone": "+221764038634",
+    "sameAs": ["https://github.com/Khadijambacke"]
+  }
+  </script>
+
+  <!-- Favicon SVG -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23461010'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffcd43' font-family='Georgia, serif' font-weight='700' font-size='15'>KM</text></svg>" />
+
+  <!-- Google Fonts: Fraunces, Quicksand & Patrick Hand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheets (cache-busted) -->
+  <link rel="stylesheet" href="css/variables.css?v=29" />
+  <link rel="stylesheet" href="css/main.css?v=29" />
+  <link rel="stylesheet" href="css/components.css?v=29" />
+  <link rel="stylesheet" href="css/animations.css?v=29" />
+</head>
+
+<body class="is-loading">
+  <!-- Editorial Page-Load Intro Curtain -->
+  <div class="page-preloader" id="page-preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="torn-brand-patch preloader-patch">
+        <svg class="torn-patch-svg" viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M18,22 L42,14 L76,16 L112,7 L154,4 L196,12 L238,14 L268,12 L274,34 L270,60 L264,80 L226,84 L182,91 L138,86 L92,82 L44,79 L12,86 L6,62 L10,38 Z"
+            fill="#461010" />
+        </svg>
+        <span class="torn-brand-text">Khadijah Mbacké</span>
+      </div>
+      <svg class="preloader-swoosh" viewBox="0 0 180 18" fill="none" aria-hidden="true">
+        <path d="M6 12 C52 5, 118 4, 174 10" stroke="#ffcd43" stroke-width="4" stroke-linecap="round" />
+      </svg>
+      <div class="preloader-sub">Full-Stack Developer &amp; UI/UX</div>
+    </div>
+  </div>
+
+  <a href="#hero" class="skip-link" data-i18n="skipToContent">Skip to content</a>
+
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Fixed Notebook-Paper Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="torn-brand-patch nav-brand-patch" aria-label="Khadijah Mbacké — Home">
+        <svg class="torn-patch-svg" viewBox="0 0 280 96" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M18,22 L42,14 L76,16 L112,7 L154,4 L196,12 L238,14 L268,12 L274,34 L270,60 L264,80 L226,84 L182,91 L138,86 L92,82 L44,79 L12,86 L6,62 L10,38 Z"
+            fill="#461010" />
+        </svg>
+        <span class="torn-brand-text">Khadijah Mbacké</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active">
+          <span data-i18n="navHome">Home</span>
+          <svg class="nav-scribble" viewBox="0 0 90 14" fill="none" aria-hidden="true">
+            <path d="M4 7.5 C26 5, 58 4, 78 5.5 C52 8, 22 9.5, 14 10.5 C36 11, 64 11.5, 86 11.5" stroke="#ffcd43"
+              stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#about" class="nav-link">
+          <span data-i18n="navAbout">About</span>
+          <svg class="nav-scribble" viewBox="0 0 90 14" fill="none" aria-hidden="true">
+            <path d="M4 7.5 C26 5, 58 4, 78 5.5 C52 8, 22 9.5, 14 10.5 C36 11, 64 11.5, 86 11.5" stroke="#ffcd43"
+              stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#work" class="nav-link">
+          <span data-i18n="navWork">Work</span>
+          <svg class="nav-scribble" viewBox="0 0 90 14" fill="none" aria-hidden="true">
+            <path d="M4 7.5 C26 5, 58 4, 78 5.5 C52 8, 22 9.5, 14 10.5 C36 11, 64 11.5, 86 11.5" stroke="#ffcd43"
+              stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#journey" class="nav-link">
+          <span data-i18n="navJourney">Journey</span>
+          <svg class="nav-scribble" viewBox="0 0 90 14" fill="none" aria-hidden="true">
+            <path d="M4 7.5 C26 5, 58 4, 78 5.5 C52 8, 22 9.5, 14 10.5 C36 11, 64 11.5, 86 11.5" stroke="#ffcd43"
+              stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#principles" class="nav-link">
+          <span data-i18n="navPrinciples">How I Work</span>
+          <svg class="nav-scribble" viewBox="0 0 90 14" fill="none" aria-hidden="true">
+            <path d="M4 7.5 C26 5, 58 4, 78 5.5 C52 8, 22 9.5, 14 10.5 C36 11, 64 11.5, 86 11.5" stroke="#ffcd43"
+              stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-pill-btn" type="button" aria-label="Switch language (EN / FR)"
+          title="Switch EN / FR">
+          <span class="lang-code">EN / FR</span>
+        </button>
+
+        <a href="#contact" class="btn-maroon header-cta" data-i18n="navCta">Let's Talk</a>
+
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+          aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#hero" class="mobile-nav-link" data-i18n="navHome">Home</a>
+      <a href="#about" class="mobile-nav-link" data-i18n="navAbout">About</a>
+      <a href="#work" class="mobile-nav-link" data-i18n="navWork">Work</a>
+      <a href="#journey" class="mobile-nav-link" data-i18n="navJourney">Journey</a>
+      <a href="#principles" class="mobile-nav-link" data-i18n="navPrinciples">How I Work</a>
+      <a href="#contact" class="mobile-nav-link" data-i18n="navCta">Let's Talk</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title hero-anim-1" id="hero-title">
+            I Build <em>Web &amp; Mobile</em> Applications That Turn Ideas Into Reliable Products.
+          </h1>
+
+          <p class="hero-bio hero-anim-2" id="hero-bio">
+            Junior Software Engineer — I turn business requirements into fast, scalable, and user-centric web &amp;
+            mobile applications, from secure APIs and clean architectures to responsive front-end experiences.
+          </p>
+
+          <div class="hero-cta-row hero-anim-3">
+            <a href="#work" class="btn btn-maroon" data-i18n="heroCtaWork">View My Work</a>
+            <a href="https://github.com/Khadijambacke" target="_blank" rel="noopener noreferrer"
+              class="btn btn-outline-maroon">
+              <span data-i18n="heroCtaGithub">GitHub Profile ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-portrait-col hero-portrait-anim">
+          <div class="portrait-wrapper" data-tilt>
+            <span class="portrait-sparkle sp-1" aria-hidden="true">✦</span>
+            <span class="portrait-sparkle sp-2" aria-hidden="true">✦</span>
+            <span class="portrait-sparkle sp-3" aria-hidden="true">✦</span>
+            <img src="assets/images/khady.jpg" alt="Khadijah Mbacké — Full-Stack Developer" class="hero-portrait" />
+            <div class="sticker-badge sticker-anim" id="hero-sticker">
+              Full-Stack Dev
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EDITORIAL MARQUEE RIBBON
+         ===================================================================== -->
+    <div class="marquee-band-wrap" aria-hidden="true">
+      <div class="marquee-ribbon">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Laravel</span><i>✦</i>
+            <span>React.js</span><i>✦</i>
+            <span>Django</span><i>✦</i>
+            <span>Node.js</span><i>✦</i>
+            <span>Vue.js</span><i>✦</i>
+            <span>Flutter</span><i>✦</i>
+            <span>REST APIs</span><i>✦</i>
+            <span>MySQL</span><i>✦</i>
+            <span>Inertia.js</span><i>✦</i>
+            <span>Docker</span><i>✦</i>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>Laravel</span><i>✦</i>
+            <span>React.js</span><i>✦</i>
+            <span>Django</span><i>✦</i>
+            <span>Node.js</span><i>✦</i>
+            <span>Vue.js</span><i>✦</i>
+            <span>Flutter</span><i>✦</i>
+            <span>REST APIs</span><i>✦</i>
+            <span>MySQL</span><i>✦</i>
+            <span>Inertia.js</span><i>✦</i>
+            <span>Docker</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         EDITORIAL ABOUT ME SECTION
+         ===================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-intro reveal">
+          <span class="section-eyebrow" data-i18n="aboutEyebrow">01 — ABOUT KHADIJAH</span>
+          <h2 class="section-title" id="about-title">
+            Engineering rigor meets <em>human-centered</em> design.
+          </h2>
+        </div>
+
+        <div class="about-editorial-grid">
+          <aside class="about-dossier-col reveal">
+            <div class="about-dossier-card">
+              <span class="dossier-hand-note" id="dossier-note">From Figma frame to production API ✦</span>
+              <ul class="dossier-meta-list" id="dossier-meta"></ul>
+              <a href="#contact" class="btn btn-maroon btn-full" data-i18n="dossierCta">Start a Conversation</a>
+            </div>
+          </aside>
+
+          <div class="about-narrative-col">
+            <p class="about-lead-p reveal" id="about-p1"></p>
+            <p class="about-body-p reveal delay-1" id="about-p2"></p>
+
+            <hr class="editorial-rule reveal-rule" />
+
+            <blockquote class="about-quote reveal" id="about-quote"></blockquote>
+
+            <div class="about-duality-grid reveal" id="about-duality"></div>
+
+            <p class="about-body-p reveal" id="about-p3"></p>
+
+            <div class="about-workflow-strip" id="about-workflow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FEATURED PROJECTS SECTION
+         ===================================================================== -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="work-header-row reveal">
+          <div class="work-header-copy">
+            <span class="section-eyebrow" data-i18n="workEyebrow">02 — SELECTED CASE STUDIES</span>
+            <h2 class="section-title" id="work-title">Featured Projects</h2>
+            <p class="section-subtitle" id="work-subtitle">Real-world web, SaaS, API, and mobile solutions engineered
+              from business requirements.</p>
+          </div>
+
+          <div class="filter-tabs" id="project-filters" role="tablist" aria-label="Filter projects"></div>
+        </div>
+
+        <div class="projects-editorial-list" id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         EXPERIENCE & EDUCATION (Sticky-Note Pastel Cards)
+         ===================================================================== -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-intro reveal">
+          <span class="section-eyebrow" data-i18n="journeyEyebrow">03 — EXPERIENCE &amp; EDUCATION</span>
+          <h2 class="section-title" id="journey-title">Proof &amp; Journey</h2>
+          <p class="section-subtitle" id="journey-subtitle">Hands-on industry experience and academic foundations in
+            Software Engineering.</p>
+        </div>
+
+        <div class="sticky-notes-grid" id="journey-cards"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNICAL STACK (Editorial Logo Showcase — Non-CV Portfolio Layout)
+         ===================================================================== -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-intro reveal">
+          <span class="section-eyebrow" data-i18n="stackEyebrow">04 — TECHNICAL STACK</span>
+          <h2 class="section-title" id="stack-title">Tools &amp; Technologies</h2>
+          <p class="section-subtitle" id="stack-subtitle">Tools I use to design, build, structure, and ship web
+            applications — from interface design to backend architecture.</p>
+        </div>
+
+        <div class="stack-editorial-list" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HOW I WORK (2-Column Sticky Editorial Cards with Hand-Drawn Icons)
+         ===================================================================== -->
+    <section id="principles" class="section">
+      <div class="container">
+        <div class="how-i-work-grid">
+          <aside class="how-i-work-left reveal">
+            <h2 class="how-i-work-title" id="principles-title">How I<br />Work</h2>
+            <svg class="how-underline-svg" viewBox="0 0 150 14" fill="none" aria-hidden="true">
+              <path d="M3 8 C46 5, 102 9, 146 6" stroke="#ffcd43" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <p class="how-i-work-sub" id="principles-subtitle">A Few Principles I Bring Into Every Product I Work On</p>
+          </aside>
+
+          <div class="how-cards-stack" id="principles-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DARK COCOA CONTACT BANNER
+         ===================================================================== -->
+    <section id="contact" class="contact-cocoa-section">
+      <div class="container contact-cocoa-grid reveal">
+        <div class="contact-cocoa-left">
+          <h2 class="contact-cocoa-title" id="contact-title">Building Something? Let's Talk.</h2>
+          <p class="contact-cocoa-desc" id="contact-desc">Whether it's a SaaS platform, a REST API, a Figma interface,
+            or a Full-Stack role, I'd love to hear from you.</p>
+
+          <div class="cocoa-channels">
+            <div class="cocoa-channel-item">
+              <span class="cocoa-label" data-i18n="contactEmailLabel">Email</span>
+              <div class="cocoa-val-row">
+                <a href="mailto:khadimbacke734@gmail.com" class="cocoa-link">khadimbacke734@gmail.com</a>
+                <button type="button" class="copy-pill" data-copy="khadimbacke734@gmail.com"
+                  data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+            <div class="cocoa-channel-item">
+              <span class="cocoa-label" data-i18n="contactPhoneLabel">Phone / WhatsApp</span>
+              <div class="cocoa-val-row">
+                <a href="tel:+221764038634" class="cocoa-link">+221 76 403 86 34</a>
+                <a href="https://wa.me/221764038634" target="_blank" rel="noopener noreferrer"
+                  class="copy-pill">WhatsApp ↗</a>
+                <button type="button" class="copy-pill" data-copy="+221 76 403 86 34" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+            <div class="cocoa-channel-item">
+              <span class="cocoa-label">GitHub</span>
+              <a href="https://github.com/Khadijambacke" target="_blank" rel="noopener noreferrer"
+                class="cocoa-link">github.com/Khadijambacke ↗</a>
+            </div>
+            <div class="cocoa-channel-item">
+              <span class="cocoa-label" data-i18n="contactLocLabel">Location</span>
+              <span class="cocoa-static">Dakar, Senegal</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cocoa-form-wrap">
+          <form class="cocoa-form" id="contact-form">
+            <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sender-name" data-i18n="formName">Your Name</label>
+                <input type="text" id="sender-name" name="name" required placeholder="Aminata Diallo" />
+              </div>
+              <div class="form-group">
+                <label for="sender-email" data-i18n="formEmail">Your Email</label>
+                <input type="email" id="sender-email" name="email" required placeholder="aminata@company.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sender-subject" data-i18n="formSubject">Subject</label>
+              <input type="text" id="sender-subject" name="subject" required placeholder="Full-Stack / UI-UX Project" />
+            </div>
+            <div class="form-group">
+              <label for="sender-message" data-i18n="formMessage">Message</label>
+              <textarea id="sender-message" name="message" rows="4" required
+                placeholder="Tell me about your project or opportunity..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-honey btn-full" id="contact-submit-btn">
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span class="btn-label" data-i18n="formSubmit">Send Message</span>
+            </button>
+          </form>
+
+          <!-- Editorial Branded Form Feedback Card -->
+          <div class="form-feedback-card" id="form-feedback" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-name">Khadijah Mbacké</div>
+        <div class="footer-role" data-i18n="footerRole">Full-Stack Developer &amp; UI/UX Designer • Dakar, Senegal</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero" data-i18n="navHome">Home</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#work" data-i18n="navWork">Work</a>
+        <a href="#principles" data-i18n="navPrinciples">How I Work</a>
+        <a href="https://github.com/Khadijambacke" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://wa.me/221764038634" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <div class="footer-copy">© <span id="current-year"></span> Khadijah Mbacké</div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Editorial Project Case Study Viewer -->
+  <div class="case-study-overlay" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="cs-title">
+    <div class="cs-topbar">
+      <div class="container cs-topbar-inner">
+        <button type="button" class="cs-back-btn" id="modal-close" data-i18n="csBack">← Back to Projects</button>
+        <div class="cs-nav-controls">
+          <button type="button" class="cs-ask-btn" id="cs-ask-btn" data-i18n="csAskTop">Question?</button>
+          <button type="button" class="cs-step-btn" id="cs-prev-btn" data-i18n="csPrev">← Previous</button>
+          <button type="button" class="cs-step-btn" id="cs-next-btn" data-i18n="csNext">Next →</button>
+        </div>
+      </div>
+    </div>
+    <div class="cs-scroll-area" id="cs-scroll-area">
+      <div class="container cs-container" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Lightbox -->
+  <div class="lightbox-overlay" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Image Preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close Preview">✕</button>
+    <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- Editorial Command Palette (Ctrl + K / ⌘K) -->
+  <div class="cmd-backdrop" id="cmd-palette" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Quick Navigation">
+    <div class="cmd-box">
+      <div class="cmd-search-bar">
+        <svg class="cmd-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" autocomplete="off"
+          placeholder="Search projects, sections, or actions..." />
+        <kbd class="cmd-esc-kbd">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+      <div class="cmd-footer">
+        <span data-i18n="cmdHint">↑↓ Navigate · Enter Open · Esc Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=28"></script>
+  <script src="js/main.js?v=28"></script>
+</body>
+
+</html>

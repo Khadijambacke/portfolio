@@ -1,0 +1,53 @@
+/* ==========================================================================
+   DESIGN TOKENS — Khadijah Mbacké Editorial Portfolio
+   Preserved Identity: Lined-Paper Cream, Espresso, Maroon, Honey, Crimson & Cocoa
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Quicksand', ui-sans-serif, system-ui, sans-serif;
+  --font-hand: 'Patrick Hand', cursive;
+
+  /* Core Palette */
+  --background: #ffffe0;
+  --paper-line: rgba(196, 184, 130, 0.28);
+  --espresso: #33201a;
+  --ink: #231e15;
+  --muted: #6c574c;
+
+  --maroon: #461010;
+  --honey: #ffcd43;
+  --crimson: #a7002c;
+  --butter: #fff0c1;
+  --butter-soft: rgba(255, 240, 193, 0.72);
+  --cocoa: #362c2a;
+
+  /* Sticky-Note Pastels */
+  --periwinkle: #d9dcff;
+  --flamingo: #ffd5da;
+  --mint: #d8f3dc;
+
+  /* Borders & Shadows */
+  --border-warm: rgba(51, 32, 26, 0.14);
+  --shadow-sticky: 0 6px 14px rgba(35, 30, 21, 0.15);
+  --shadow-card: 0 14px 32px -12px rgba(51, 32, 26, 0.14);
+  --shadow-lift: 0 22px 42px -14px rgba(51, 32, 26, 0.22);
+
+  /* Motion Design Tokens ("Papier & Encre") */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-reveal: 720ms;
+
+  /* Radii */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 1140px;
+  --header-height: 88px;
+}
