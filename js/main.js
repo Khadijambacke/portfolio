@@ -718,8 +718,6 @@
               <span class="btn-label">${t.csQuestionSubmit}</span>
             </button>
           </form>
-
-          <div class="form-feedback-card cs-note-feedback" id="cs-q-feedback" role="status" aria-live="polite" hidden></div>
         </div>
       </section>
     `;
@@ -757,9 +755,8 @@
     // Project Question Form submission -> FormSubmit AJAX tagged with project title
     const csForm = document.getElementById('cs-question-form');
     const csSubmit = document.getElementById('cs-q-submit');
-    const csFeedback = document.getElementById('cs-q-feedback');
 
-    if (csForm && csFeedback) {
+    if (csForm) {
       csForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('cs-q-name').value.trim();
@@ -771,7 +768,6 @@
         const lbl = csSubmit ? csSubmit.querySelector('.btn-label') : null;
         if (csSubmit) csSubmit.classList.add('is-sending');
         if (lbl) lbl.textContent = t.formSending;
-        csFeedback.hidden = true;
 
         const mailtoHref = `mailto:${data.profile.email}?subject=${encodeURIComponent(`[Question — ${p.title}]`)}&body=${encodeURIComponent(`Project: ${p.title}\nFrom: ${name} (${email})\n\n${message}`)}`;
         const controller = new AbortController();
@@ -799,75 +795,22 @@
 
           if (res.ok && (result.success === 'true' || result.success === true)) {
             csForm.reset();
-            csForm.hidden = true;
-            const chipsWrap = document.getElementById('cs-prompt-chips');
-            if (chipsWrap) chipsWrap.hidden = true;
-            csFeedback.className = 'form-feedback-card cs-note-feedback is-success';
-            csFeedback.innerHTML = `
-              <div class="feedback-head">
-                <div class="feedback-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </div>
-                <div>
-                  <span class="feedback-tag">${t.csNoteSentTag}</span>
-                  <h4 class="feedback-title">${t.csNoteSentTitle.replace('{project}', p.title)}</h4>
-                </div>
-              </div>
-              <p class="feedback-body">${t.csNoteSentBody}</p>
-              <div class="feedback-actions">
-                <button type="button" class="btn btn-maroon" id="cs-q-again">${t.csNoteAskAgain}</button>
-              </div>`;
-            csFeedback.hidden = false;
-            const againBtn = document.getElementById('cs-q-again');
-            if (againBtn) {
-              againBtn.addEventListener('click', () => {
-                csFeedback.hidden = true;
-                csForm.hidden = false;
-                if (chipsWrap) chipsWrap.hidden = false;
-                caseStudyBody.querySelectorAll('.cs-prompt-chip').forEach((c) => c.classList.remove('active'));
-              });
-            }
+            caseStudyBody.querySelectorAll('.cs-prompt-chip').forEach((c) => c.classList.remove('active'));
+            showFeedbackPopup({
+              type: 'success',
+              tag: t.csNoteSentTag,
+              title: t.csNoteSentTitle.replace('{project}', p.title),
+              body: t.csNoteSentBody,
+              autoCloseMs: 4500
+            });
           } else if (msgText.includes('activat') || msgText.includes('confirm')) {
-            const isFr = currentLang === 'fr';
-            csFeedback.className = 'form-feedback-card cs-note-feedback is-success';
-            csFeedback.innerHTML = `
-              <div class="feedback-head">
-                <div class="feedback-icon" aria-hidden="true">✉</div>
-                <div>
-                  <span class="feedback-tag">${isFr ? 'Activation Unique ✦' : 'One-Time Activation ✦'}</span>
-                  <h4 class="feedback-title">${isFr ? 'Vérifiez votre Gmail !' : 'Check your Gmail inbox!'}</h4>
-                </div>
-              </div>
-              <p class="feedback-body">${isFr ? 'Cliquez une fois sur « Activate Form » dans l’email FormSubmit envoyé à <strong>khadimbacke734@gmail.com</strong>.' : 'Click "Activate Form" once in the email sent by FormSubmit to <strong>khadimbacke734@gmail.com</strong>.'}</p>`;
-            csFeedback.hidden = false;
+            showFormFeedback('activation');
           } else {
-            csFeedback.className = 'form-feedback-card cs-note-feedback is-error';
-            csFeedback.innerHTML = `
-              <div class="feedback-head">
-                <div class="feedback-icon" aria-hidden="true">✉</div>
-                <div>
-                  <span class="feedback-tag">${t.formErrorTag}</span>
-                  <h4 class="feedback-title">${t.formErrorTitle}</h4>
-                </div>
-              </div>
-              <p class="feedback-body">${t.formErrorBody}</p>
-              <div class="feedback-actions"><a href="${mailtoHref}" class="btn btn-maroon">${t.formMailtoBtn}</a></div>`;
-            csFeedback.hidden = false;
+            showFormFeedback('error', mailtoHref);
           }
         } catch {
           clearTimeout(timer);
-          csFeedback.className = 'form-feedback-card cs-note-feedback is-error';
-          csFeedback.innerHTML = `
-            <div class="feedback-head">
-              <div class="feedback-icon" aria-hidden="true">✉</div>
-              <div>
-                <span class="feedback-tag">${t.formErrorTag}</span>
-                <h4 class="feedback-title">${t.formErrorTitle}</h4>
-              </div>
-            </div>
-            <p class="feedback-body">${t.formErrorBody}</p>
-            <div class="feedback-actions"><a href="${mailtoHref}" class="btn btn-maroon">${t.formMailtoBtn}</a></div>`;
-          csFeedback.hidden = false;
+          showFormFeedback('error', mailtoHref);
         } finally {
           if (csSubmit) csSubmit.classList.remove('is-sending');
           if (lbl) lbl.textContent = t.csQuestionSubmit;
@@ -1165,6 +1108,10 @@
     }
 
     if (e.key === 'Escape') {
+      if (feedbackPopup && feedbackPopup.classList.contains('open')) {
+        closeFeedbackPopup();
+        return;
+      }
       if (cmdPaletteEl && cmdPaletteEl.classList.contains('open')) {
         closeCmdPalette();
         return;
@@ -1295,91 +1242,112 @@
     });
   });
 
-  // Automatic Email Contact Form via FormSubmit AJAX + Editorial Branded Feedback
+  // Editorial Auto-Dismissing Feedback Popup (shared by Contact & Project Question forms)
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('contact-submit-btn');
-  const feedbackCard = document.getElementById('form-feedback');
+  const feedbackPopup = document.getElementById('feedback-popup');
+  const feedbackPopupCard = document.getElementById('feedback-popup-card');
+  const feedbackPopupBody = document.getElementById('feedback-popup-body');
+  const feedbackPopupClose = document.getElementById('feedback-popup-close');
+  const feedbackPopupTimer = document.getElementById('feedback-popup-timer');
+  let popupAutoTimer = null;
+
+  function closeFeedbackPopup() {
+    if (popupAutoTimer) {
+      clearTimeout(popupAutoTimer);
+      popupAutoTimer = null;
+    }
+    if (!feedbackPopup) return;
+    feedbackPopup.classList.remove('open');
+    feedbackPopup.setAttribute('aria-hidden', 'true');
+    if (feedbackPopupTimer) feedbackPopupTimer.classList.remove('is-running');
+  }
+
+  function showFeedbackPopup({ type = 'success', tag, title, body, mailtoHref = '', autoCloseMs = 0 }) {
+    if (!feedbackPopup || !feedbackPopupCard || !feedbackPopupBody) return;
+    if (popupAutoTimer) {
+      clearTimeout(popupAutoTimer);
+      popupAutoTimer = null;
+    }
+
+    const t = data.i18n[currentLang];
+    const isError = type === 'error';
+    feedbackPopupCard.className = `feedback-popup-card ${isError ? 'is-error' : 'is-success'}`;
+
+    const iconSvg = type === 'success'
+      ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+      : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`;
+
+    const actionHtml = mailtoHref
+      ? `<div class="feedback-actions"><a href="${mailtoHref}" class="btn btn-maroon">${t.formMailtoBtn}</a></div>`
+      : '';
+
+    feedbackPopupBody.innerHTML = `
+      <div class="feedback-head">
+        <div class="feedback-icon" aria-hidden="true">${iconSvg}</div>
+        <div>
+          <span class="feedback-tag">${tag}</span>
+          <h3 class="feedback-title">${title}</h3>
+        </div>
+      </div>
+      <p class="feedback-body">${body}</p>
+      ${actionHtml}
+    `;
+
+    if (feedbackPopupTimer) {
+      feedbackPopupTimer.classList.remove('is-running');
+      if (autoCloseMs > 0) {
+        feedbackPopupTimer.style.setProperty('--popup-dur', `${autoCloseMs}ms`);
+        void feedbackPopupTimer.offsetWidth;
+        feedbackPopupTimer.classList.add('is-running');
+      }
+    }
+
+    feedbackPopup.classList.add('open');
+    feedbackPopup.setAttribute('aria-hidden', 'false');
+
+    if (autoCloseMs > 0) {
+      popupAutoTimer = setTimeout(closeFeedbackPopup, autoCloseMs);
+    }
+  }
+
+  if (feedbackPopupClose) feedbackPopupClose.addEventListener('click', closeFeedbackPopup);
+  if (feedbackPopup) {
+    feedbackPopup.addEventListener('click', (e) => {
+      if (e.target === feedbackPopup) closeFeedbackPopup();
+    });
+  }
 
   function showFormFeedback(type, mailtoHref = '') {
-    if (!feedbackCard) return;
     const t = data.i18n[currentLang];
-    feedbackCard.className = `form-feedback-card ${type === 'error' ? 'is-error' : 'is-success'}`;
-
     if (type === 'success') {
-      feedbackCard.innerHTML = `
-        <div class="feedback-head">
-          <div class="feedback-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <div>
-            <span class="feedback-tag">${t.formSuccessTag}</span>
-            <h3 class="feedback-title">${t.formSuccessTitle}</h3>
-          </div>
-        </div>
-        <p class="feedback-body">${t.formSuccessBody}</p>
-        <div class="feedback-actions">
-          <button type="button" class="btn btn-maroon" id="feedback-reset-btn">${t.formSendAnother}</button>
-        </div>
-      `;
-      if (contactForm) contactForm.hidden = true;
-      feedbackCard.hidden = false;
-
-      const resetBtn = document.getElementById('feedback-reset-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          feedbackCard.hidden = true;
-          if (contactForm) {
-            contactForm.hidden = false;
-            contactForm.reset();
-            const firstInput = document.getElementById('sender-name');
-            if (firstInput) firstInput.focus();
-          }
-        });
-      }
+      showFeedbackPopup({
+        type: 'success',
+        tag: t.formSuccessTag,
+        title: t.formSuccessTitle,
+        body: t.formSuccessBody,
+        autoCloseMs: 4500
+      });
     } else if (type === 'activation') {
       const isFr = currentLang === 'fr';
-      feedbackCard.className = 'form-feedback-card is-success';
-      feedbackCard.innerHTML = `
-        <div class="feedback-head">
-          <div class="feedback-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </div>
-          <div>
-            <span class="feedback-tag">${isFr ? 'Activation Unique ✦' : 'One-Time Activation ✦'}</span>
-            <h3 class="feedback-title">${isFr ? 'Vérifiez votre boîte Gmail !' : 'Check your Gmail inbox!'}</h3>
-          </div>
-        </div>
-        <p class="feedback-body">${isFr
+      showFeedbackPopup({
+        type: 'activation',
+        tag: isFr ? 'Activation Unique ✦' : 'One-Time Activation ✦',
+        title: isFr ? 'Vérifiez votre boîte Gmail !' : 'Check your Gmail inbox!',
+        body: isFr
           ? 'FormSubmit vient d’envoyer un email d’activation à <strong>khadimbacke734@gmail.com</strong> (vérifiez aussi les Spams). Cliquez une seule fois sur « Activate Form », puis tous les messages arriveront automatiquement.'
-          : 'FormSubmit just sent a one-time activation email to <strong>khadimbacke734@gmail.com</strong> (check Spam too). Click "Activate Form" once, and every future message will arrive automatically.'
-        }</p>
-      `;
-      feedbackCard.hidden = false;
+          : 'FormSubmit just sent a one-time activation email to <strong>khadimbacke734@gmail.com</strong> (check Spam too). Click "Activate Form" once, and every future message will arrive automatically.',
+        autoCloseMs: 0
+      });
     } else {
-      feedbackCard.innerHTML = `
-        <div class="feedback-head">
-          <div class="feedback-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </div>
-          <div>
-            <span class="feedback-tag">${t.formErrorTag}</span>
-            <h3 class="feedback-title">${t.formErrorTitle}</h3>
-          </div>
-        </div>
-        <p class="feedback-body">${t.formErrorBody}</p>
-        <div class="feedback-actions">
-          <a href="${mailtoHref}" class="btn btn-maroon">${t.formMailtoBtn}</a>
-        </div>
-      `;
-      feedbackCard.hidden = false;
+      showFeedbackPopup({
+        type: 'error',
+        tag: t.formErrorTag,
+        title: t.formErrorTitle,
+        body: t.formErrorBody,
+        mailtoHref,
+        autoCloseMs: 0
+      });
     }
   }
 
@@ -1397,7 +1365,6 @@
       const labelEl = submitBtn ? submitBtn.querySelector('.btn-label') : null;
       if (submitBtn) submitBtn.classList.add('is-sending');
       if (labelEl) labelEl.textContent = t.formSending;
-      if (feedbackCard) feedbackCard.hidden = true;
 
       const mailtoHref = `mailto:${data.profile.email}?subject=${encodeURIComponent(`[Portfolio] ${subject}`)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
 

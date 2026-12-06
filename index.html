@@ -45,10 +45,10 @@
     rel="stylesheet" />
 
   <!-- Stylesheets (cache-busted) -->
-  <link rel="stylesheet" href="css/variables.css?v=29" />
-  <link rel="stylesheet" href="css/main.css?v=29" />
-  <link rel="stylesheet" href="css/components.css?v=29" />
-  <link rel="stylesheet" href="css/animations.css?v=29" />
+  <link rel="stylesheet" href="css/variables.css?v=30" />
+  <link rel="stylesheet" href="css/main.css?v=30" />
+  <link rel="stylesheet" href="css/components.css?v=30" />
+  <link rel="stylesheet" href="css/animations.css?v=30" />
 </head>
 
 <body class="is-loading">
@@ -404,9 +404,6 @@
               <span class="btn-label" data-i18n="formSubmit">Send Message</span>
             </button>
           </form>
-
-          <!-- Editorial Branded Form Feedback Card -->
-          <div class="form-feedback-card" id="form-feedback" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
     </section>
@@ -480,11 +477,21 @@
     </div>
   </div>
 
+  <!-- Editorial Auto-Dismissing Feedback Popup -->
+  <div class="feedback-popup-backdrop" id="feedback-popup" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-live="polite">
+    <div class="feedback-popup-card" id="feedback-popup-card">
+      <button type="button" class="feedback-popup-close" id="feedback-popup-close" aria-label="Close">✕</button>
+      <div id="feedback-popup-body"></div>
+      <div class="feedback-popup-timer" id="feedback-popup-timer" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/config.js?v=28"></script>
-  <script src="js/main.js?v=28"></script>
+  <script src="js/config.js?v=29"></script>
+  <script src="js/main.js?v=29"></script>
 </body>
 
 </html>
